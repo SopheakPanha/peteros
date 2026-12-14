@@ -106,7 +106,7 @@ function Shell({ hasSeed, syncUrl }: { hasSeed: boolean; syncUrl: boolean }) {
   // The chosen theme also tints buttons, focus rings and highlights.
   const themeKey = useSettings((s) => s.theme);
   useEffect(() => {
-    const t = THEMES[themeKey] ?? THEMES.horizon;
+    const t = THEMES[themeKey] ?? THEMES.blueshift;
     const root = document.documentElement.style;
     root.setProperty("--cyan", t.accent);
     root.setProperty("--violet", t.accent2);

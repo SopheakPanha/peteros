@@ -8,7 +8,7 @@ export default function NotFound() {
         <p className="mt-2 text-[14px] text-[var(--text-dim)]">The link may be old, or the project was renamed.</p>
         <Link
           href="/"
-          className="mt-6 inline-flex h-9 items-center rounded-lg bg-[var(--cyan)] px-4 text-[13px] font-medium text-[#1C1007] hover:bg-[#FFD3A0]"
+          className="mt-6 inline-flex h-9 items-center rounded-lg bg-[var(--cyan)] px-4 text-[13px] font-medium text-[#07080B] hover:brightness-110"
         >
           Go to the desktop
         </Link>

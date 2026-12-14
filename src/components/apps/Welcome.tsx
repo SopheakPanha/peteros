@@ -29,7 +29,7 @@ export function Welcome() {
         >
           Hey, I&apos;m {profile.firstName}.
         </motion.h2>
-        <motion.p {...line(0.18)} className="mt-4 text-[clamp(15px,3.2cqi,18px)] font-medium text-[#FFE2BC]">
+        <motion.p {...line(0.18)} className="mt-4 text-[clamp(15px,3.2cqi,18px)] font-medium text-[var(--cyan)]">
           {profile.headline}
         </motion.p>
         <motion.p {...line(0.3)} className="mt-3 max-w-[46ch] text-[14.5px] leading-[1.7] text-[var(--text)]">

@@ -1,11 +1,15 @@
-// Black hole wallpaper shaders.
+// Black hole wallpaper shader.
 //
 // A full-screen fragment shader ray traces light around a non-spinning black hole:
 // each pixel's ray is bent by the hole's gravity, so the far side of the accretion disk
 // shows up as a halo above and below the shadow, with a thin photon ring at its edge.
 // The disk is a few thin, turbulent sheets of gas that orbit faster near the centre,
 // with Doppler beaming, gravitational redshift, dust lanes, a soft glow and a lensed starfield.
+// Every animated term repeats every uLoop seconds, so the animation loops seamlessly.
 //
+// The site plays a video of this shader (public/wallpaper/loop-*.mp4) rendered offline at
+// 24 fps over one 20 s loop, because ray tracing it live is heavy for laptops and phones.
+// CoreScene.tsx can still run it live in the browser.
 // Quality is set with the STEPS (ray-march steps) and OCTAVES (noise detail) defines.
 
 export const blackHoleVertex = /* glsl */ `
@@ -31,6 +35,7 @@ uniform vec3 uHot;        // inner disk colour
 uniform vec3 uWarm;       // middle of the disk
 uniform vec3 uDust;       // outer, dusty edge
 uniform float uExposure;
+uniform float uLoop;      // loop length in seconds: every animated term repeats exactly
 
 varying vec2 vUv;
 
@@ -74,7 +79,7 @@ float fbm(vec3 p) {
 // into long streaks; two phases blended in turn keep the streaks from winding forever.
 float diskGas(float r, float ang, float t) {
   float omega = 1.6 * pow(r, -1.5);
-  float period = 24.0;
+  float period = uLoop;
   float ph1 = fract(t / period);
   float ph2 = fract(t / period + 0.5);
   float w = abs(ph1 * 2.0 - 1.0);
@@ -88,10 +93,15 @@ float diskGas(float r, float ang, float t) {
 }
 
 float diskDust(float r, float ang, float t) {
-  float omega = 1.6 * pow(r, -1.5);
-  float tt = mod(t, 48.0);
-  float aa = ang + omega * tt * 0.5;
-  return fbm(vec3(cos(aa) * 0.9, sin(aa) * 0.9, log(r) * 3.2) * vec3(1.6, 1.6, 1.0) + 5.0);
+  float omega = 0.8 * pow(r, -1.5);
+  float ph1 = fract(t / uLoop);
+  float ph2 = fract(t / uLoop + 0.5);
+  float w = abs(ph1 * 2.0 - 1.0);
+  float a1 = ang + omega * ph1 * uLoop;
+  float a2 = ang + omega * ph2 * uLoop;
+  float d1 = fbm(vec3(cos(a1) * 0.9, sin(a1) * 0.9, log(r) * 3.2) * vec3(1.6, 1.6, 1.0) + 5.0);
+  float d2 = fbm(vec3(cos(a2) * 0.9, sin(a2) * 0.9, log(r) * 3.2) * vec3(1.6, 1.6, 1.0) + 17.0);
+  return mix(d1, d2, w);
 }
 
 // Returns premultiplied colour and opacity for the disk at point p, seen along ray dir.
@@ -160,7 +170,7 @@ vec3 starLayer(vec3 d, float scale, float density) {
   float b = smoothstep(size, 0.0, dist);
   float temp = hash13(id + 4.2);
   vec3 tint = mix(vec3(1.0, 0.78, 0.6), vec3(0.75, 0.85, 1.0), temp);
-  float tw = 0.75 + 0.25 * sin(uTime * (0.6 + 2.0 * h) + h * 50.0);
+  float tw = 0.75 + 0.25 * sin(6.2831853 * uTime / uLoop * (1.0 + floor(h * 5.0)) + h * 50.0);
   return tint * b * b * (0.4 + 2.2 * hash13(id + 2.2)) * tw;
 }
 
@@ -245,7 +255,7 @@ void main() {
     // Glowing haze hugging the disk plane.
     float rxz = length(pos.xz);
     if (abs(pos.y) < 1.6 && rxz > R_IN * 0.9) {
-      float puff = 0.55 + 0.9 * vnoise(vec3(pos.x * 0.7, pos.y * 2.0, pos.z * 0.7) + uTime * 0.05);
+      float puff = 0.55 + 0.9 * vnoise(vec3(pos.x * 0.7, pos.y * 2.0, pos.z * 0.7) + vec3(cos(6.2831853 * uTime / uLoop), sin(6.2831853 * uTime / uLoop), 0.0) * 0.9);
       float hz = hazeProfile(rxz) * exp(-pos.y * pos.y * 5.0) * puff;
       col += trans * mix(uWarm, uHot, 0.3) * hz * dt * 0.09;
     }

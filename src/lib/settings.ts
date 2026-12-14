@@ -5,7 +5,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 
 export type Motion = "reduced" | "balanced" | "full";
-export type Theme = "horizon" | "ember" | "blueshift";
+export type Theme = "blueshift" | "horizon" | "ember";
 
 export type Settings = {
   motion: Motion;
@@ -25,7 +25,7 @@ export const DEFAULT_SETTINGS: Settings = {
   motion: "balanced",
   wallpaper3d: true,
   performance: false,
-  theme: "horizon",
+  theme: "blueshift",
   sound: false, // sound effects are always opt-in
   welcomed: false,
 };
@@ -39,11 +39,11 @@ export const useSettings = create<SettingsState>()(
     }),
     {
       name: "peteros.settings",
-      version: 2,
-      // Version 1 had the old cyan themes; anything unknown falls back to the default.
-      migrate: (persisted) => {
+      version: 3,
+      // Older versions had other default themes; move everyone to the current default once.
+      migrate: (persisted, version) => {
         const state = (persisted ?? {}) as Partial<Settings>;
-        if (!state.theme || !(state.theme in THEMES)) state.theme = DEFAULT_SETTINGS.theme;
+        if (version < 3 || !state.theme || !(state.theme in THEMES)) state.theme = DEFAULT_SETTINGS.theme;
         return state as Settings & SettingsState;
       },
       storage: createJSONStorage(() => localStorage),
@@ -60,8 +60,30 @@ export const useSettings = create<SettingsState>()(
  */
 export const THEMES: Record<
   Theme,
-  { name: string; hot: string; warm: string; dust: string; accent: string; accent2: string; bg: [string, string]; swatch: string }
+  {
+    name: string;
+    hot: string;
+    warm: string;
+    dust: string;
+    accent: string;
+    accent2: string;
+    bg: [string, string];
+    swatch: string;
+    /** CSS filter that recolours the (blue) wallpaper loop to this theme. */
+    filter: string;
+  }
 > = {
+  blueshift: {
+    name: "Blue Shift",
+    hot: "#F4F8FF",
+    warm: "#9DBBFF",
+    dust: "#22305A",
+    accent: "#A9C6FF",
+    accent2: "#6F8DFF",
+    bg: ["#0B1020", "#030408"],
+    swatch: "radial-gradient(circle at 60% 50%,#000 0 18%,#F2F6FF 21%,#8FAEFF 32%,#1E2A52 52%,#030408 72%)",
+    filter: "none",
+  },
   horizon: {
     name: "Event Horizon",
     hot: "#FFF8EE",
@@ -71,6 +93,7 @@ export const THEMES: Record<
     accent2: "#D9773F",
     bg: ["#1A120C", "#050403"],
     swatch: "radial-gradient(circle at 60% 50%,#000 0 18%,#FFF3DF 21%,#E9A462 32%,#5A2E15 52%,#050403 72%)",
+    filter: "sepia(1) saturate(1.9) hue-rotate(-28deg) brightness(1.02)",
   },
   ember: {
     name: "Red Giant",
@@ -81,16 +104,7 @@ export const THEMES: Record<
     accent2: "#E0502E",
     bg: ["#1C0C07", "#060302"],
     swatch: "radial-gradient(circle at 60% 50%,#000 0 18%,#FFE2C0 21%,#FF7A2E 32%,#4A140A 52%,#060302 72%)",
-  },
-  blueshift: {
-    name: "Blue Shift",
-    hot: "#F4F8FF",
-    warm: "#9DBBFF",
-    dust: "#22305A",
-    accent: "#A9C6FF",
-    accent2: "#6F8DFF",
-    bg: ["#0B1020", "#030408"],
-    swatch: "radial-gradient(circle at 60% 50%,#000 0 18%,#F2F6FF 21%,#8FAEFF 32%,#1E2A52 52%,#030408 72%)",
+    filter: "sepia(1) saturate(3.5) hue-rotate(-32deg) brightness(1.1)",
   },
 };
 

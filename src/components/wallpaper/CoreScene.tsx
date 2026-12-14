@@ -1,5 +1,8 @@
 "use client";
 
+// Live (real-time) version of the black hole wallpaper. Not used by default: the desktop plays a
+// pre-rendered loop of the same shader instead, which is far lighter. Kept for reference and experiments.
+
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -53,6 +56,7 @@ function BlackHole({ palette, speed, compact, cfg }: SceneProps & { cfg: (typeof
           uWarm: { value: new THREE.Color(palette.warm) },
           uDust: { value: new THREE.Color(palette.dust) },
           uExposure: { value: 1.15 },
+          uLoop: { value: 20 },
         },
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps

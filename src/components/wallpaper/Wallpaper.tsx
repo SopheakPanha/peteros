@@ -1,105 +1,87 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { Component, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { THEMES, useMotionLevel, useSettings } from "@/lib/settings";
 import { useOS } from "@/lib/store";
-import type { SceneQuality } from "./CoreScene";
 
-// The ray-traced black hole (three.js) only loads in the browser, after the desktop is interactive.
-const CoreScene = dynamic(() => import("./CoreScene"), { ssr: false });
-
-function webglAvailable() {
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
-
-class SceneBoundary extends Component<{ onError: () => void; children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  componentDidCatch() {
-    this.props.onError();
-  }
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
+/**
+ * The desktop wallpaper: a black hole with a glowing, swirling accretion disk.
+ *
+ * It plays a pre-rendered, seamlessly looping video of the ray-traced shader in ./shaders.ts
+ * (rendered offline, frame by frame). Playing a video costs almost nothing compared with
+ * ray tracing every pixel live, so the desktop stays smooth on any laptop or phone.
+ * The Blue Shift theme is the real render; the warm themes recolour it with a CSS filter.
+ */
+const LOOP = {
+  wide: { video: "/wallpaper/loop-wide.mp4", poster: "/wallpaper/loop-wide.webp" },
+  tall: { video: "/wallpaper/loop-tall.mp4", poster: "/wallpaper/loop-tall.webp" },
+} as const;
 
 export function Wallpaper() {
   const stored = useSettings((s) => s.theme);
-  const themeKey = stored in THEMES ? stored : "horizon";
+  const themeKey = stored in THEMES ? stored : "blueshift";
   const theme = THEMES[themeKey];
-  const enabled = useSettings((s) => s.wallpaper3d);
-  const performance = useSettings((s) => s.performance);
+  const animated = useSettings((s) => s.wallpaper3d);
   const motion = useMotionLevel();
   const isMobile = useOS((s) => s.isMobile);
-  // Pause rendering while a maximized window (or any app on mobile) covers the wallpaper.
-  const covered = useOS((s) =>
-    s.wins.some((w) => !w.minimized && (w.maximized || s.isMobile) && w.id !== "welcome"),
-  );
+  // Pause while a maximized window (or any app on a phone) covers the wallpaper.
+  const covered = useOS((s) => s.wins.some((w) => !w.minimized && (w.maximized || s.isMobile) && w.id !== "welcome"));
 
-  const [supported, setSupported] = useState<boolean | null>(null);
-  const [ready, setReady] = useState(false);
-  const [mount, setMount] = useState(false);
+  const play = animated && motion !== "reduced";
+  const loop = isMobile ? LOOP.tall : LOOP.wide;
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    setSupported(webglAvailable());
-    // Defer the 3D bundle until the browser is idle so the desktop paints first.
-    const w = window as Window & {
-      requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    if (w.requestIdleCallback && w.cancelIdleCallback) {
-      const id = w.requestIdleCallback(() => setMount(true), { timeout: 1200 });
-      return () => w.cancelIdleCallback!(id);
-    }
-    const id = window.setTimeout(() => setMount(true), 300);
-    return () => clearTimeout(id);
-  }, []);
-
-  const quality: SceneQuality = performance ? "low" : isMobile ? "medium" : "high";
-  const speed = motion === "reduced" ? 0 : motion === "balanced" ? 0.6 : 1;
-  const show3d = enabled && supported && mount;
-
-  const palette = useMemo(() => ({ hot: theme.hot, warm: theme.warm, dust: theme.dust }), [theme]);
+    const v = video.current;
+    if (!v) return;
+    if (covered || document.hidden) v.pause();
+    else v.play().catch(() => {});
+    const onVisibility = () => (document.hidden || covered ? v.pause() : v.play().catch(() => {}));
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [covered, play, loop.video]);
 
   return (
-    <div aria-hidden="true" className="wallpaper fixed inset-0 -z-0 overflow-hidden" style={{ background: theme.bg[1] }}>
-      {/* Still image of the same scene: shown while the 3D view loads, and when 3D is off or unsupported. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`/wallpaper/${themeKey}.webp`}
-        alt=""
-        decoding="async"
-        fetchPriority="high"
-        className="absolute inset-0 size-full object-cover object-[68%_50%] max-md:object-[67%_42%]"
-      />
-
-      {show3d && (
-        <div className={`absolute inset-0 transition-opacity duration-[1200ms] ${ready ? "opacity-100" : "opacity-0"}`}>
-          <SceneBoundary onError={() => setSupported(false)}>
-            <CoreScene
-              palette={palette}
-              speed={speed}
-              quality={quality}
-              compact={isMobile}
-              paused={covered}
-              onReady={() => setReady(true)}
-            />
-          </SceneBoundary>
-        </div>
-      )}
+    <div aria-hidden="true" className="wallpaper pointer-events-none fixed inset-0 -z-0 overflow-hidden select-none" style={{ background: theme.bg[1] }}>
+      <div className="absolute inset-0">
+        {/* Still frame: shown instantly, and on its own when animation is off. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={play ? loop.poster : `/wallpaper/${themeKey}.webp`}
+          alt=""
+          decoding="async"
+          fetchPriority="high"
+          draggable={false}
+          className={`absolute inset-0 size-full object-cover ${isMobile && play ? "object-center" : "object-[68%_50%]"}`}
+          style={{ filter: play ? theme.filter : "none" }}
+        />
+        {play && (
+          <video
+            key={loop.video}
+            ref={video}
+            src={loop.video}
+            poster={loop.poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            disablePictureInPicture
+            disableRemotePlayback
+            preload="auto"
+            tabIndex={-1}
+            onPlaying={() => setPlaying(true)}
+            style={{ filter: theme.filter }}
+            className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"} ${
+              isMobile ? "object-center" : "object-[68%_50%]"
+            }`}
+          />
+        )}
+      </div>
 
       {/* Readability: soft vignette and a darker band behind the icon column. */}
       <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_60%_45%,transparent_45%,rgba(3,2,1,.7)_100%)]" />
-      <div className="absolute inset-y-0 left-0 w-[340px] bg-gradient-to-r from-[#040302]/60 to-transparent max-md:hidden" />
-      <div className="noise absolute inset-0 opacity-[.03] mix-blend-overlay" />
+      <div className="absolute inset-y-0 left-0 w-[340px] bg-gradient-to-r from-black/55 to-transparent max-md:hidden" />
     </div>
   );
 }

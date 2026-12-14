@@ -19,9 +19,9 @@ export function DevHint({ children }: { children: ReactNode }) {
 export function Chip({ children, tone = "default" }: { children: ReactNode; tone?: "default" | "cyan" | "violet" }) {
   const cls =
     tone === "cyan"
-      ? "border-[var(--cyan)]/30 bg-[var(--cyan)]/10 text-[#FFE6C4]"
+      ? "border-[var(--cyan)]/30 bg-[var(--cyan)]/10 text-[var(--text)]"
       : tone === "violet"
-        ? "border-[var(--violet)]/35 bg-[var(--violet)]/12 text-[#F6D2B4]"
+        ? "border-[var(--violet)]/35 bg-[var(--violet)]/12 text-[var(--text)]"
         : "border-white/10 bg-white/[.05] text-[var(--text)]";
   return <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[12px] ${cls}`}>{children}</span>;
 }
@@ -37,7 +37,7 @@ const btnBase =
   "inline-flex h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-[13px] font-medium transition-[background,box-shadow,transform] active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cyan)] disabled:pointer-events-none disabled:opacity-50";
 const btnVariant = {
   primary:
-    "bg-[var(--cyan)] text-[#1C1007] shadow-[0_0_0_1px_rgba(255,255,255,.2)_inset,0_8px_24px_-10px_var(--cyan)] hover:bg-[#FFD3A0]",
+    "bg-[var(--cyan)] text-[#07080B] shadow-[0_0_0_1px_rgba(255,255,255,.2)_inset,0_8px_24px_-10px_var(--cyan)] hover:brightness-110",
   secondary: "border border-white/12 bg-white/[.06] text-[var(--text)] hover:bg-white/[.1]",
   ghost: "text-[var(--text-dim)] hover:bg-white/[.06] hover:text-[var(--text)]",
 };

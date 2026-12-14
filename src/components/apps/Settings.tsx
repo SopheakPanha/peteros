@@ -17,9 +17,9 @@ export function SettingsApp() {
       <div className="mt-6 flex flex-col gap-6">
         <Group icon={<ImageIcon size={17} />} title="Wallpaper">
           <Row
-            title="3D wallpaper"
-            desc="The animated black hole behind the desktop. Turn off for a still image."
-            control={<Toggle label="3D wallpaper" checked={s.wallpaper3d} onChange={(v) => s.set({ wallpaper3d: v })} />}
+            title="Animated wallpaper"
+            desc="A looping video of the black hole behind the desktop. Turn off for a still image."
+            control={<Toggle label="Animated wallpaper" checked={s.wallpaper3d} onChange={(v) => s.set({ wallpaper3d: v })} />}
           />
           <div className="px-4 pt-1 pb-4">
             <p className="mb-2.5 text-[13px] text-[var(--text)]">Appearance</p>
@@ -60,7 +60,7 @@ export function SettingsApp() {
                   aria-checked={s.motion === m}
                   onClick={() => s.set({ motion: m })}
                   className={`h-8 rounded-md px-3.5 text-[13px] capitalize transition-colors focus-visible:outline-2 focus-visible:outline-[var(--cyan)] ${
-                    s.motion === m ? "bg-[var(--cyan)] font-medium text-[#1C1007]" : "text-[var(--text-dim)] hover:text-[var(--text)]"
+                    s.motion === m ? "bg-[var(--cyan)] font-medium text-[#07080B]" : "text-[var(--text-dim)] hover:text-[var(--text)]"
                   }`}
                 >
                   {m}
@@ -137,7 +137,7 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
       <span
         aria-hidden="true"
         className={`absolute top-1/2 size-4 -translate-y-1/2 rounded-full transition-[left,background] duration-200 ${
-          checked ? "left-[22px] bg-[#1C1007]" : "left-[3px] bg-[var(--text-dim)]"
+          checked ? "left-[22px] bg-[#07080B]" : "left-[3px] bg-[var(--text-dim)]"
         }`}
       />
       <span className="sr-only">{checked ? "On" : "Off"}</span>

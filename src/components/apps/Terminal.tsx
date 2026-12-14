@@ -14,8 +14,8 @@ import { useLaunch, type LaunchKey } from "@/components/os/launchables";
 type Line = { id: number; kind: "in" | "out" | "err"; body: ReactNode };
 
 const C = ({ children }: { children: ReactNode }) => <span className="text-[var(--cyan)]">{children}</span>;
-const V = ({ children }: { children: ReactNode }) => <span className="text-[#F0B386]">{children}</span>;
-const D = ({ children }: { children: ReactNode }) => <span className="text-[#A08E7A]">{children}</span>;
+const V = ({ children }: { children: ReactNode }) => <span className="text-[var(--cyan)]">{children}</span>;
+const D = ({ children }: { children: ReactNode }) => <span className="text-[#8F94A0]">{children}</span>;
 
 const OPENABLE: Record<string, LaunchKey> = {
   about: "about",
@@ -275,7 +275,7 @@ export function Terminal() {
     >
       <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto px-4 pt-3" role="log" aria-live="polite" aria-label="Terminal output">
         {lines.map((l) => (
-          <div key={l.id} className={`whitespace-pre-wrap break-words ${l.kind === "err" ? "text-[#FF8BA0]" : "text-[#EDE3D6]"} ${l.kind === "in" ? "mt-2" : ""}`}>
+          <div key={l.id} className={`whitespace-pre-wrap break-words ${l.kind === "err" ? "text-[#FF8BA0]" : "text-[#E6E8EE]"} ${l.kind === "in" ? "mt-2" : ""}`}>
             {l.kind === "in" ? (
               <>
                 <Prompt />
@@ -310,10 +310,10 @@ export function Terminal() {
 function Prompt() {
   return (
     <span className="mr-2 select-none" aria-hidden="true">
-      <span className="text-[#F6C78E]">guest</span>
-      <span className="text-[#A08E7A]">@</span>
-      <span className="text-[#F0B386]">peteros</span>
-      <span className="text-[#A08E7A]"> ~ $</span>
+      <span className="text-[var(--cyan)]">guest</span>
+      <span className="text-[#8F94A0]">@</span>
+      <span className="text-[var(--violet)]">peteros</span>
+      <span className="text-[#8F94A0]"> ~ $</span>
     </span>
   );
 }

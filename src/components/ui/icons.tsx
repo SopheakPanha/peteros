@@ -37,12 +37,12 @@ export function PeterOSLogo(props: SVGProps<SVGSVGElement>) {
     <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
       <defs>
         <linearGradient id={`${id}a`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFE2BC" />
-          <stop offset="1" stopColor="#E08A45" />
+          <stop offset="0" style={{ stopColor: "#FFFFFF" }} />
+          <stop offset="1" style={{ stopColor: "var(--cyan)" }} />
         </linearGradient>
         <linearGradient id={`${id}b`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#F6C78E" />
-          <stop offset="1" stopColor="#B9562A" />
+          <stop offset="0" style={{ stopColor: "var(--cyan)" }} />
+          <stop offset="1" style={{ stopColor: "var(--violet)" }} />
         </linearGradient>
       </defs>
       <rect x="2" y="2" width="9.2" height="9.2" rx="2.2" fill={`url(#${id}a)`} />
@@ -84,10 +84,10 @@ export function FolderIcon({
       />
       {badge && (
         <g transform="translate(29 25)">
-          <rect width="15" height="15" rx="4" fill="#140E0A" />
-          {badge === "code" && <path d="M5.6 4.6 3 7.5l2.6 2.9M9.4 4.6 12 7.5l-2.6 2.9" stroke="#F6C78E" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />}
-          {badge === "doc" && <path d="M4.5 4h4l2 2v5h-6V4Zm1.5 3.5h3M6 9.5h3" stroke="#F0B386" strokeWidth="1.3" fill="none" strokeLinejoin="round" />}
-          {badge === "user" && <g stroke="#F6C78E" strokeWidth="1.4" fill="none"><circle cx="7.5" cy="5.8" r="2" /><path d="M3.8 11.5c.6-2 2-3 3.7-3s3.1 1 3.7 3" strokeLinecap="round" /></g>}
+          <rect width="15" height="15" rx="4" fill="#0E0F14" />
+          {badge === "code" && <path d="M5.6 4.6 3 7.5l2.6 2.9M9.4 4.6 12 7.5l-2.6 2.9" style={{ stroke: "var(--cyan)" }} strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />}
+          {badge === "doc" && <path d="M4.5 4h4l2 2v5h-6V4Zm1.5 3.5h3M6 9.5h3" style={{ stroke: "var(--cyan)" }} strokeWidth="1.3" fill="none" strokeLinejoin="round" />}
+          {badge === "user" && <g style={{ stroke: "var(--cyan)" }} strokeWidth="1.4" fill="none"><circle cx="7.5" cy="5.8" r="2" /><path d="M3.8 11.5c.6-2 2-3 3.7-3s3.1 1 3.7 3" strokeLinecap="round" /></g>}
           {badge === "star" && <path d="m7.5 3.4 1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4L5 11l.6-2.8-2.1-1.9 2.8-.3 1.2-2.6Z" fill="#FFD877" />}
         </g>
       )}
@@ -98,13 +98,13 @@ export function FolderIcon({
 export type Tone = "cyan" | "violet" | "blue" | "rose" | "teal" | "slate" | "ink" | "linkedin" | "amber" | "emerald";
 
 const toneClass: Record<Tone, string> = {
-  cyan: "from-[#F6C78E] to-[#C96A2E] text-white",
-  violet: "from-[#E9A27A] to-[#8C3B1E] text-white",
+  cyan: "from-[var(--cyan)] to-[var(--violet)] text-white",
+  violet: "from-[var(--violet)] to-[color-mix(in_srgb,var(--violet)_40%,black)] text-white",
   blue: "from-[#7FB2FF] to-[#3561E0] text-white",
   rose: "from-[#FF8BA0] to-[#D63A62] text-white",
   teal: "from-[#6FF0D2] to-[#159C9C] text-white",
-  slate: "from-[#CBB9A6] to-[#6E5B4A] text-white",
-  ink: "from-[#2E241C] to-[#0F0B08] text-[#F5EBDD] ring-1 ring-white/15",
+  slate: "from-[#B9BEC9] to-[#5A5F6D] text-white",
+  ink: "from-[#272A32] to-[#0C0D11] text-[#EEF0F4] ring-1 ring-white/15",
   linkedin: "from-[#3A9AE8] to-[#0A66C2] text-white",
   amber: "from-[#FFD877] to-[#E19B2D] text-[#3A2400]",
   emerald: "from-[#7CF0B5] to-[#1E9E6B] text-white",

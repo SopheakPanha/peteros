@@ -43,7 +43,7 @@ export function Resume() {
             <a
               href={url}
               download="Peter_Um_Resume.pdf"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[var(--cyan)] px-3 text-[13px] font-medium text-[#1C1007] hover:bg-[#FFD3A0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cyan)]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[var(--cyan)] px-3 text-[13px] font-medium text-[#07080B] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cyan)]"
             >
               <Download size={14} aria-hidden="true" /> Download
             </a>
