@@ -197,7 +197,7 @@ export function Explorer({ appId, location }: { appId: AppId; location: Location
 
         <nav
           aria-label="Address"
-          className="flex h-8 min-w-0 flex-1 items-center gap-0.5 overflow-x-auto rounded-md border border-white/[.08] bg-[#050A1C]/60 px-1.5 text-[13px] [scrollbar-width:none]"
+          className="flex h-8 min-w-0 flex-1 items-center gap-0.5 overflow-x-auto rounded-md border border-white/[.08] bg-[#0B0806]/60 px-1.5 text-[13px] [scrollbar-width:none]"
         >
           <HardDrive size={14} className="mx-1 shrink-0 text-[var(--text-dim)]" aria-hidden="true" />
           {trail.map((loc, i) => {
@@ -228,7 +228,7 @@ export function Explorer({ appId, location }: { appId: AppId; location: Location
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Escape" && query && (e.stopPropagation(), setQuery(""))}
             placeholder={`Search ${locationTitle(location)}`}
-            className="h-full w-full rounded-md border border-white/[.08] bg-[#050A1C]/60 pr-7 pl-8 text-[13px] text-[var(--text)] placeholder:text-[var(--text-faint)] outline-none focus:border-[var(--cyan)]/60"
+            className="h-full w-full rounded-md border border-white/[.08] bg-[#0B0806]/60 pr-7 pl-8 text-[13px] text-[var(--text)] placeholder:text-[var(--text-faint)] outline-none focus:border-[var(--cyan)]/60"
           />
           {query && (
             <button
@@ -299,7 +299,7 @@ export function Explorer({ appId, location }: { appId: AppId; location: Location
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={`Search ${locationTitle(location)}`}
-                  className="h-full w-full rounded-md border border-white/[.08] bg-[#050A1C]/60 pl-8 text-[13px] text-[var(--text)] placeholder:text-[var(--text-faint)] outline-none focus:border-[var(--cyan)]/60"
+                  className="h-full w-full rounded-md border border-white/[.08] bg-[#0B0806]/60 pl-8 text-[13px] text-[var(--text)] placeholder:text-[var(--text-faint)] outline-none focus:border-[var(--cyan)]/60"
                 />
               </label>
 

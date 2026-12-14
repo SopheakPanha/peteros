@@ -7,8 +7,8 @@ import { Chip, CopyButton, DevHint, LinkButton, SectionTitle } from "@/component
 import { profile } from "@/content/profile";
 
 const ACCENT: Record<Project["accent"], string> = {
-  cyan: "#3EE6FF",
-  violet: "#9B6BFF",
+  cyan: "#F2BC7C",
+  violet: "#D9773F",
   amber: "#FFC757",
   emerald: "#4BE3A0",
 };

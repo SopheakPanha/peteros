@@ -13,11 +13,11 @@ export function About() {
   return (
     <div className="@container">
       <header className="relative overflow-hidden border-b border-white/[.06] px-6 pt-8 pb-7 @2xl:px-9">
-        <div aria-hidden="true" className="absolute -top-24 -right-16 size-72 rounded-full bg-[radial-gradient(circle,rgba(62,230,255,.22),transparent_65%)]" />
+        <div aria-hidden="true" className="absolute -top-24 -right-16 size-72 rounded-full bg-[radial-gradient(circle,rgba(242, 188, 124,.22),transparent_65%)]" />
         <div className="relative flex flex-col gap-5 @lg:flex-row @lg:items-center">
           <div
             aria-hidden="true"
-            className="grid size-20 shrink-0 place-items-center rounded-[22px] bg-gradient-to-br from-[#5BEBFF] via-[#5B8CFF] to-[#8B5CF6] font-display text-[28px] font-semibold text-[#050816] shadow-[0_10px_40px_-12px_rgba(91,235,255,.7)]"
+            className="grid size-20 shrink-0 place-items-center rounded-[22px] bg-gradient-to-br from-[#F6C78E] via-[#E89A5A] to-[#C9652E] font-display text-[28px] font-semibold text-[#090605] shadow-[0_10px_40px_-12px_rgba(246, 199, 142,.7)]"
           >
             PU
           </div>

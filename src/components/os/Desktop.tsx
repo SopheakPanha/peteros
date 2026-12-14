@@ -6,7 +6,7 @@ import { useEffect, type ReactNode } from "react";
 import { profile } from "@/content/profile";
 import { APPS, LOCATION_ROOT, locationRoute, locationTitle, type AppId, type AppProps, type Location } from "@/lib/apps";
 import { MOBILE_QUERY, OSProvider, useOS, useOSStore, type Win } from "@/lib/store";
-import { useMotionLevel, useSettings } from "@/lib/settings";
+import { THEMES, useMotionLevel, useSettings } from "@/lib/settings";
 import { Wallpaper } from "@/components/wallpaper/Wallpaper";
 import { About } from "@/components/apps/About";
 import { Contact } from "@/components/apps/Contact";
@@ -102,6 +102,15 @@ function Shell({ hasSeed, syncUrl }: { hasSeed: boolean; syncUrl: boolean }) {
     document.documentElement.dataset.perf = String(performance);
     document.documentElement.dataset.motion = motionLevel;
   }, [performance, motionLevel]);
+
+  // The chosen theme also tints buttons, focus rings and highlights.
+  const themeKey = useSettings((s) => s.theme);
+  useEffect(() => {
+    const t = THEMES[themeKey] ?? THEMES.horizon;
+    const root = document.documentElement.style;
+    root.setProperty("--cyan", t.accent);
+    root.setProperty("--violet", t.accent2);
+  }, [themeKey]);
 
   // Keep the address bar and tab title pointing at the app in front, so any view can be shared.
   useEffect(() => {

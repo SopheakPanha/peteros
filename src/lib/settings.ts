@@ -5,7 +5,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 
 export type Motion = "reduced" | "balanced" | "full";
-export type Theme = "nebula" | "aurora" | "eclipse";
+export type Theme = "horizon" | "ember" | "blueshift";
 
 export type Settings = {
   motion: Motion;
@@ -25,7 +25,7 @@ export const DEFAULT_SETTINGS: Settings = {
   motion: "balanced",
   wallpaper3d: true,
   performance: false,
-  theme: "nebula",
+  theme: "horizon",
   sound: false, // sound effects are always opt-in
   welcomed: false,
 };
@@ -39,7 +39,13 @@ export const useSettings = create<SettingsState>()(
     }),
     {
       name: "peteros.settings",
-      version: 1,
+      version: 2,
+      // Version 1 had the old cyan themes; anything unknown falls back to the default.
+      migrate: (persisted) => {
+        const state = (persisted ?? {}) as Partial<Settings>;
+        if (!state.theme || !(state.theme in THEMES)) state.theme = DEFAULT_SETTINGS.theme;
+        return state as Settings & SettingsState;
+      },
       storage: createJSONStorage(() => localStorage),
       // Hydrated manually after mount so server and client markup match.
       skipHydration: true,
@@ -48,31 +54,43 @@ export const useSettings = create<SettingsState>()(
   ),
 );
 
-/** Wallpaper palettes. Every theme stays in the midnight / cyan / violet family. */
-export const THEMES: Record<Theme, { name: string; core: string; rim: string; accent: string; bg: [string, string]; swatch: string }> = {
-  nebula: {
-    name: "Nebula",
-    core: "#5BEBFF",
-    rim: "#9B6BFF",
-    accent: "#3EE6FF",
-    bg: ["#0A1433", "#03050C"],
-    swatch: "linear-gradient(135deg,#0A1433 10%,#3EE6FF 55%,#9B6BFF 90%)",
+/**
+ * Wallpaper and interface palettes. hot / warm / dust colour the black hole's disk
+ * (inner, middle, outer); accent and accent2 tint buttons, focus rings and highlights.
+ */
+export const THEMES: Record<
+  Theme,
+  { name: string; hot: string; warm: string; dust: string; accent: string; accent2: string; bg: [string, string]; swatch: string }
+> = {
+  horizon: {
+    name: "Event Horizon",
+    hot: "#FFF8EE",
+    warm: "#F7B97A",
+    dust: "#774020",
+    accent: "#F2BC7C",
+    accent2: "#D9773F",
+    bg: ["#1A120C", "#050403"],
+    swatch: "radial-gradient(circle at 60% 50%,#000 0 18%,#FFF3DF 21%,#E9A462 32%,#5A2E15 52%,#050403 72%)",
   },
-  aurora: {
-    name: "Aurora",
-    core: "#6FF5E0",
-    rim: "#3E7BFF",
-    accent: "#4CF2D6",
-    bg: ["#06203A", "#020711"],
-    swatch: "linear-gradient(135deg,#06203A 10%,#4CF2D6 55%,#3E7BFF 90%)",
+  ember: {
+    name: "Red Giant",
+    hot: "#FFE9CF",
+    warm: "#FF8A3D",
+    dust: "#5C1A0A",
+    accent: "#FF9A5C",
+    accent2: "#E0502E",
+    bg: ["#1C0C07", "#060302"],
+    swatch: "radial-gradient(circle at 60% 50%,#000 0 18%,#FFE2C0 21%,#FF7A2E 32%,#4A140A 52%,#060302 72%)",
   },
-  eclipse: {
-    name: "Eclipse",
-    core: "#C9A8FF",
-    rim: "#FF5FD2",
-    accent: "#B88CFF",
-    bg: ["#160B33", "#05030C"],
-    swatch: "linear-gradient(135deg,#160B33 10%,#B88CFF 55%,#FF5FD2 90%)",
+  blueshift: {
+    name: "Blue Shift",
+    hot: "#F4F8FF",
+    warm: "#9DBBFF",
+    dust: "#22305A",
+    accent: "#A9C6FF",
+    accent2: "#6F8DFF",
+    bg: ["#0B1020", "#030408"],
+    swatch: "radial-gradient(circle at 60% 50%,#000 0 18%,#F2F6FF 21%,#8FAEFF 32%,#1E2A52 52%,#030408 72%)",
   },
 };
 

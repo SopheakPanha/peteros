@@ -53,11 +53,11 @@ export function Skills() {
               key={g.id}
               className="skill-card group relative overflow-hidden rounded-2xl border border-white/[.08] bg-gradient-to-b from-white/[.05] to-white/[.015] p-5 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--cyan)]/30"
             >
-              <div aria-hidden="true" className="absolute -top-16 -right-10 size-40 rounded-full bg-[radial-gradient(circle,rgba(62,230,255,.16),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+              <div aria-hidden="true" className="absolute -top-16 -right-10 size-40 rounded-full bg-[radial-gradient(circle,rgba(242, 188, 124,.16),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               <div className="relative flex items-center gap-3">
                 <span
                   className={`grid size-10 place-items-center rounded-xl ${
-                    learning ? "bg-[var(--violet)]/18 text-[#D6C4FF]" : "bg-[var(--cyan)]/12 text-[var(--cyan)]"
+                    learning ? "bg-[var(--violet)]/18 text-[#F3D2B0]" : "bg-[var(--cyan)]/12 text-[var(--cyan)]"
                   }`}
                 >
                   <Icon size={19} strokeWidth={1.9} aria-hidden="true" />
@@ -72,7 +72,7 @@ export function Skills() {
                   <li key={s.name}>
                     <span
                       title={s.note ? `Used in ${s.note}` : undefined}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#050A1C]/50 px-2.5 py-1 text-[13px] text-[var(--text)]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#0B0806]/50 px-2.5 py-1 text-[13px] text-[var(--text)]"
                     >
                       {s.name}
                       {s.note && <span className="text-[11px] text-[var(--text-faint)]">{s.note}</span>}

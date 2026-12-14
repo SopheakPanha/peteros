@@ -1,127 +1,274 @@
-// 3D simplex noise — Ashima Arts / Stefan Gustavson (MIT).
-export const noise = /* glsl */ `
-vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
-vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
-vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
-vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
-float snoise(vec3 v){
-  const vec2 C=vec2(1.0/6.0,1.0/3.0);
-  const vec4 D=vec4(0.0,0.5,1.0,2.0);
-  vec3 i=floor(v+dot(v,C.yyy));
-  vec3 x0=v-i+dot(i,C.xxx);
-  vec3 g=step(x0.yzx,x0.xyz);
-  vec3 l=1.0-g;
-  vec3 i1=min(g.xyz,l.zxy);
-  vec3 i2=max(g.xyz,l.zxy);
-  vec3 x1=x0-i1+C.xxx;
-  vec3 x2=x0-i2+C.yyy;
-  vec3 x3=x0-D.yyy;
-  i=mod289(i);
-  vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
-  float n_=0.142857142857;
-  vec3 ns=n_*D.wyz-D.xzx;
-  vec4 j=p-49.0*floor(p*ns.z*ns.z);
-  vec4 x_=floor(j*ns.z);
-  vec4 y_=floor(j-7.0*x_);
-  vec4 x=x_*ns.x+ns.yyyy;
-  vec4 y=y_*ns.x+ns.yyyy;
-  vec4 h=1.0-abs(x)-abs(y);
-  vec4 b0=vec4(x.xy,y.xy);
-  vec4 b1=vec4(x.zw,y.zw);
-  vec4 s0=floor(b0)*2.0+1.0;
-  vec4 s1=floor(b1)*2.0+1.0;
-  vec4 sh=-step(h,vec4(0.0));
-  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;
-  vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
-  vec3 p0=vec3(a0.xy,h.x);
-  vec3 p1=vec3(a0.zw,h.y);
-  vec3 p2=vec3(a1.xy,h.z);
-  vec3 p3=vec3(a1.zw,h.w);
-  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
-  p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
-  vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0);
-  m=m*m;
-  return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+// Black hole wallpaper shaders.
+//
+// A full-screen fragment shader ray traces light around a non-spinning black hole:
+// each pixel's ray is bent by the hole's gravity, so the far side of the accretion disk
+// shows up as a halo above and below the shadow, with a thin photon ring at its edge.
+// The disk is a few thin, turbulent sheets of gas that orbit faster near the centre,
+// with Doppler beaming, gravitational redshift, dust lanes, a soft glow and a lensed starfield.
+//
+// Quality is set with the STEPS (ray-march steps) and OCTAVES (noise detail) defines.
+
+export const blackHoleVertex = /* glsl */ `
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = vec4(position.xy, 0.0, 1.0);
 }
 `;
 
-export const coreVertex = /* glsl */ `
-uniform float uTime;
-uniform float uAmp;
-varying vec3 vNormal;
-varying vec3 vView;
-varying float vNoise;
-${noise}
-void main(){
-  vec3 p = position;
-  float n = snoise(normal * 1.2 + uTime * 0.22);
-  float n2 = snoise(normal * 3.0 - uTime * 0.35) * 0.25;
-  float d = (n + n2) * uAmp;
-  p += normal * d;
-  vNoise = n + n2;
-  vec4 mv = modelViewMatrix * vec4(p, 1.0);
-  vView = normalize(-mv.xyz);
-  vNormal = normalize(normalMatrix * normal);
-  gl_Position = projectionMatrix * mv;
-}
-`;
+export const blackHoleFragment = /* glsl */ `
+// Black hole wallpaper: ray traced Schwarzschild lensing with a thin, turbulent accretion disk.
+// Units: the event horizon radius is 1. Light bends with the photon-orbit acceleration
+// a = -1.5 h^2 r / |r|^5 (h = angular momentum of the ray), which reproduces the lensed
+// "halo" of the far side of the disk and the thin photon ring around the shadow.
 
-export const coreFragment = /* glsl */ `
-uniform vec3 uCore;
-uniform vec3 uRim;
-uniform float uTime;
-varying vec3 vNormal;
-varying vec3 vView;
-varying float vNoise;
-void main(){
-  float ndv = max(dot(vNormal, vView), 0.0);
-  float f = pow(1.0 - ndv, 2.4);
-  float n = vNoise * 0.5 + 0.5;
-  // Thin filaments of energy drifting over the surface (ridges of the noise field).
-  float veins = pow(1.0 - abs(sin(vNoise * 5.0 + uTime * 0.6)), 14.0);
-  float veins2 = pow(1.0 - abs(sin(vNoise * 11.0 - uTime * 0.9)), 22.0) * 0.6;
-  vec3 col = mix(vec3(0.015, 0.03, 0.11), uCore * 0.8, pow(ndv, 1.5) * (0.45 + 0.55 * n));
-  col += mix(uCore, vec3(1.0), 0.45) * pow(ndv, 6.0) * 0.85;
-  col += mix(uCore, vec3(1.0), 0.25) * (veins + veins2) * (0.45 + 0.55 * ndv);
-  col = mix(col, uRim * 1.1, f * 0.9);
-  col += uRim * pow(f, 4.0) * 1.6;
+uniform vec2 uRes;        // drawing buffer size in pixels
+uniform float uTime;      // seconds, already scaled by the motion setting
+uniform vec2 uCenter;     // where the hole sits on screen, 0..1
+uniform float uZoom;      // >1 makes the hole bigger
+uniform vec2 uLook;       // pointer parallax, -1..1
+uniform vec3 uHot;        // inner disk colour
+uniform vec3 uWarm;       // middle of the disk
+uniform vec3 uDust;       // outer, dusty edge
+uniform float uExposure;
+
+varying vec2 vUv;
+
+
+const float R_IN = 2.6;    // inner edge (just inside the last stable orbit)
+const float R_OUT = 19.0;  // outer edge, fades out softly
+
+// ----------------------------------------------------------------- noise
+float hash13(vec3 p) {
+  p = fract(p * 0.1031);
+  p += dot(p, p.zyx + 31.32);
+  return fract((p.x + p.y) * p.z);
+}
+float vnoise(vec3 p) {
+  vec3 i = floor(p);
+  vec3 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float n000 = hash13(i);
+  float n100 = hash13(i + vec3(1, 0, 0));
+  float n010 = hash13(i + vec3(0, 1, 0));
+  float n110 = hash13(i + vec3(1, 1, 0));
+  float n001 = hash13(i + vec3(0, 0, 1));
+  float n101 = hash13(i + vec3(1, 0, 1));
+  float n011 = hash13(i + vec3(0, 1, 1));
+  float n111 = hash13(i + vec3(1, 1, 1));
+  return mix(mix(mix(n000, n100, f.x), mix(n010, n110, f.x), f.y),
+             mix(mix(n001, n101, f.x), mix(n011, n111, f.x), f.y), f.z);
+}
+float fbm(vec3 p) {
+  float s = 0.0, a = 0.5;
+  for (int i = 0; i < OCTAVES; i++) {
+    s += a * vnoise(p);
+    p = p * 2.03 + vec3(1.7, 9.2, 3.1);
+    a *= 0.5;
+  }
+  return s;
+}
+
+// --------------------------------------------------------------- disk look
+// Gas in polar coordinates. Inner gas orbits faster (Kepler), which winds the noise
+// into long streaks; two phases blended in turn keep the streaks from winding forever.
+float diskGas(float r, float ang, float t) {
+  float omega = 1.6 * pow(r, -1.5);
+  float period = 24.0;
+  float ph1 = fract(t / period);
+  float ph2 = fract(t / period + 0.5);
+  float w = abs(ph1 * 2.0 - 1.0);
+  float lr = log(r);
+  vec3 q1 = vec3(cos(ang + omega * ph1 * period) * 1.4, sin(ang + omega * ph1 * period) * 1.4, lr * 7.0);
+  vec3 q2 = vec3(cos(ang + omega * ph2 * period) * 1.4, sin(ang + omega * ph2 * period) * 1.4, lr * 7.0 + 11.3);
+  // Anisotropic sampling: stretched along the orbit, tight across it.
+  float a = fbm(q1 * vec3(2.2, 2.2, 1.0));
+  float b = fbm(q2 * vec3(2.2, 2.2, 1.0));
+  return mix(a, b, w);
+}
+
+float diskDust(float r, float ang, float t) {
+  float omega = 1.6 * pow(r, -1.5);
+  float tt = mod(t, 48.0);
+  float aa = ang + omega * tt * 0.5;
+  return fbm(vec3(cos(aa) * 0.9, sin(aa) * 0.9, log(r) * 3.2) * vec3(1.6, 1.6, 1.0) + 5.0);
+}
+
+// Returns premultiplied colour and opacity for the disk at point p, seen along ray dir.
+vec4 shadeDisk(vec3 p, vec3 dir, float layer) {
+  float r = length(p.xz);
+  if (r < R_IN || r > R_OUT) return vec4(0.0);
+  float ang = atan(p.z, p.x);
+
+  float gas = diskGas(r + layer * 0.37, ang + layer * 0.21, uTime);
+  float dust = diskDust(r + layer * 0.5, ang, uTime);
+
+  // Thin-disk brightness: hot near the centre, falling off outward.
+  float x = r / R_IN;
+  float profile = pow(x, -2.2) * (1.0 - 0.75 / sqrt(x));
+  profile = max(profile, 0.0);
+  float inner = smoothstep(R_IN, R_IN + 0.35, r);
+  float outer = 1.0 - smoothstep(R_OUT * 0.4, R_OUT, r);
+
+  // Streaky filaments plus darker dust lanes.
+  float streaks = smoothstep(0.25, 0.85, gas);
+  float lanes = smoothstep(0.35, 0.75, dust);
+  float density = (0.45 + 0.9 * streaks) * mix(1.0, 0.45, lanes * smoothstep(R_IN + 1.5, R_IN + 5.0, r));
+
+  // Doppler beaming: the side moving toward the camera is brighter (kept gentle).
+  vec3 vdir = normalize(vec3(-p.z, 0.0, p.x));
+  float v = clamp(sqrt(0.5 / max(r - 1.0, 0.2)), 0.0, 0.7);
+  float cosT = dot(vdir, -dir);
+  float g = sqrt(1.0 - v * v) / (1.0 - v * cosT);
+  float beam = pow(g, 1.6);
+  // Gravitational redshift dims the inner edge a little.
+  float grav = sqrt(max(1.0 - 1.0 / r, 0.0));
+
+  float heat = clamp(profile * 1.6, 0.0, 1.0);
+  vec3 col = mix(uDust, uWarm, smoothstep(0.02, 0.35, heat));
+  col = mix(col, uHot, smoothstep(0.35, 0.95, heat));
+  // Approaching side looks slightly bluer/whiter, receding side redder.
+  col *= mix(vec3(1.08, 0.86, 0.68), vec3(0.96, 1.0, 1.08), smoothstep(0.7, 1.4, g));
+
+  float intensity = (0.22 + profile * 6.5) * density * beam * grav;
+  float alpha = clamp((0.55 + 0.45 * streaks) * inner * outer * (0.75 + 0.25 * heat), 0.0, 0.98);
+  // Dust lanes absorb more than they glow: dark, opaque brown streaks.
+  alpha = mix(alpha, min(alpha * 1.25, 0.98), lanes);
+  intensity *= mix(1.0, 0.35, lanes * smoothstep(R_IN + 2.0, R_IN + 6.0, r));
+  // Outer layers of the flared disk are thinner and dimmer.
+  float lw = 1.0 - 0.45 * abs(layer);
+  return vec4(col * intensity * inner * outer * lw, alpha * lw);
+}
+
+// Soft emission glow around the disk plane (a thin, hot haze).
+float hazeProfile(float r) {
+  if (r < R_IN * 0.9) return 0.0;
+  float x = r / R_IN;
+  return pow(x, -2.4) * (1.0 - smoothstep(R_OUT * 0.25, R_OUT * 0.8, r));
+}
+
+// ---------------------------------------------------------------- stars
+vec3 starLayer(vec3 d, float scale, float density) {
+  vec3 p = d * scale;
+  vec3 id = floor(p);
+  vec3 f = fract(p) - 0.5;
+  float h = hash13(id);
+  if (h > density) return vec3(0.0);
+  vec3 offs = vec3(hash13(id + 1.3), hash13(id + 7.1), hash13(id + 3.7)) - 0.5;
+  float dist = length(f - offs * 0.7);
+  float size = 0.03 + 0.06 * hash13(id + 9.9);
+  float b = smoothstep(size, 0.0, dist);
+  float temp = hash13(id + 4.2);
+  vec3 tint = mix(vec3(1.0, 0.78, 0.6), vec3(0.75, 0.85, 1.0), temp);
+  float tw = 0.75 + 0.25 * sin(uTime * (0.6 + 2.0 * h) + h * 50.0);
+  return tint * b * b * (0.4 + 2.2 * hash13(id + 2.2)) * tw;
+}
+
+vec3 background(vec3 d) {
+  vec3 col = vec3(0.0);
+  col += starLayer(d, 70.0, 0.16);
+  col += starLayer(d, 160.0, 0.12) * 0.8;
+  col += starLayer(d, 30.0, 0.04) * 1.8;
+  // Very faint, warm-and-cool interstellar haze so the void is not flat black.
+  float neb = fbm(d * 2.2 + 3.0);
+  float neb2 = fbm(d * 5.0 - 7.0);
+  col += vec3(0.03, 0.022, 0.02) * smoothstep(0.55, 0.9, neb) * 0.25;
+  col += vec3(0.012, 0.016, 0.026) * smoothstep(0.6, 0.95, neb2) * 0.25;
+  return col;
+}
+
+// ------------------------------------------------------------- tonemap
+vec3 aces(vec3 x) {
+  const float a = 2.51, b = 0.03, c = 2.43, d = 0.59, e = 0.14;
+  return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+}
+
+void main() {
+  vec2 frag = vUv * uRes;
+  vec2 uv = (frag - uCenter * uRes) / uRes.y;   // hole at uCenter, y in [-.5,.5]
+
+  // Camera: slightly above the disk plane, looking at the hole.
+  float elev = radians(5.5) + uLook.y * 0.025;
+  float yaw = uLook.x * 0.06;
+  float dist = 26.0;
+  vec3 ro = dist * vec3(sin(yaw) * cos(elev), sin(elev), -cos(yaw) * cos(elev));
+  vec3 fw = normalize(-ro);
+  vec3 rt = normalize(cross(vec3(0.0, 1.0, 0.0), fw));
+  vec3 up = cross(fw, rt);
+  // Slight roll, like the reference composition.
+  float roll = radians(8.0);
+  vec3 rt2 = rt * cos(roll) + up * sin(roll);
+  vec3 up2 = up * cos(roll) - rt * sin(roll);
+  float fov = 0.62 / uZoom;
+  vec3 rd = normalize(fw + (uv.x * rt2 + uv.y * up2) * fov);
+
+  vec3 pos = ro;
+  vec3 vel = rd;
+  vec3 hvec = cross(pos, vel);
+  float h2 = dot(hvec, hvec);
+
+  vec3 col = vec3(0.0);
+  float trans = 1.0;     // how much light still gets through
+  bool captured = false;
+  float minR = 1e9;
+
+  for (int i = 0; i < STEPS; i++) {
+    float r = length(pos);
+    minR = min(minR, r);
+    if (r < 1.0) { captured = true; break; }
+    if (r > 40.0 && dot(pos, vel) > 0.0) break;
+
+    float dt = clamp(0.09 * r, 0.03, 1.6);
+    if (r > 18.0) dt = clamp(0.25 * (r - 16.0), 0.5, 4.0);
+    vec3 prev = pos;
+    vec3 acc = -1.5 * h2 * pos / pow(r, 5.0);
+    vel += acc * dt;
+    pos += vel * dt;
+
+    // Disk crossings: three thin sheets make a flared disk with some depth.
+    for (int k = -2; k <= 2; k++) {
+      float layer = float(k) * 0.5;
+      float rr = length(pos.xz);
+      float off = layer * (0.34 + 0.012 * rr);
+      float a0 = prev.y - off, a1 = pos.y - off;
+      if (a0 * a1 < 0.0) {
+        float t = a0 / (a0 - a1);
+        vec3 hit = mix(prev, pos, t);
+        vec4 d = shadeDisk(hit, normalize(vel), layer);
+        float wgt = k == 0 ? 1.0 : ((k == 1 || k == -1) ? 0.6 : 0.35);
+        col += trans * d.rgb * wgt;
+        trans *= 1.0 - d.a * wgt;
+      }
+    }
+    if (trans < 0.02) break;
+
+    // Glowing haze hugging the disk plane.
+    float rxz = length(pos.xz);
+    if (abs(pos.y) < 1.6 && rxz > R_IN * 0.9) {
+      float puff = 0.55 + 0.9 * vnoise(vec3(pos.x * 0.7, pos.y * 2.0, pos.z * 0.7) + uTime * 0.05);
+      float hz = hazeProfile(rxz) * exp(-pos.y * pos.y * 5.0) * puff;
+      col += trans * mix(uWarm, uHot, 0.3) * hz * dt * 0.09;
+    }
+  }
+
+  if (!captured && trans > 0.02) {
+    col += trans * background(normalize(vel));
+  }
+
+  // Thin photon ring right at the edge of the shadow.
+  if (!captured) {
+    float ring = exp(-pow((minR - 1.52) * 14.0, 2.0));
+    col += uHot * ring * 0.07 * trans * trans;
+  }
+
+  col *= uExposure;
+  // Slight desaturation keeps the highlights creamy instead of neon.
+  float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+  col = mix(col, vec3(lum), 0.18);
+  col = aces(col);
+  col = pow(col, vec3(1.0 / 2.2));
+  // Dither to avoid banding in the dark gradients.
+  col += (hash13(vec3(frag, uTime)) - 0.5) / 255.0;
   gl_FragColor = vec4(col, 1.0);
-}
-`;
-
-export const particleVertex = /* glsl */ `
-uniform float uTime;
-uniform float uPixel;
-attribute float aSize;
-attribute float aSeed;
-varying float vSeed;
-varying float vAlpha;
-void main(){
-  vec3 p = position;
-  float t = uTime * (0.05 + aSeed * 0.08);
-  // Slow orbital drift around the Y axis plus a gentle bob.
-  float c = cos(t), s = sin(t);
-  p.xz = mat2(c, -s, s, c) * p.xz;
-  p.y += sin(uTime * 0.3 + aSeed * 40.0) * 0.12;
-  vec4 mv = modelViewMatrix * vec4(p, 1.0);
-  gl_PointSize = aSize * uPixel * (16.0 / -mv.z);
-  vSeed = aSeed;
-  vAlpha = 0.35 + 0.65 * (0.5 + 0.5 * sin(uTime * (0.6 + aSeed) + aSeed * 30.0));
-  gl_Position = projectionMatrix * mv;
-}
-`;
-
-export const particleFragment = /* glsl */ `
-uniform vec3 uA;
-uniform vec3 uB;
-varying float vSeed;
-varying float vAlpha;
-void main(){
-  vec2 uv = gl_PointCoord - 0.5;
-  float d = length(uv);
-  float a = smoothstep(0.5, 0.0, d);
-  a *= a;
-  vec3 col = mix(uA, uB, step(0.62, vSeed));
-  gl_FragColor = vec4(col, a * vAlpha * 0.9);
 }
 `;

@@ -43,7 +43,7 @@ export function Resume() {
             <a
               href={url}
               download="Peter_Um_Resume.pdf"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[var(--cyan)] px-3 text-[13px] font-medium text-[#03111A] hover:bg-[#7BF0FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cyan)]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[var(--cyan)] px-3 text-[13px] font-medium text-[#1C1007] hover:bg-[#FFD3A0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cyan)]"
             >
               <Download size={14} aria-hidden="true" /> Download
             </a>
@@ -51,7 +51,7 @@ export function Resume() {
         )}
       </div>
 
-      <div className="min-h-0 flex-1 overflow-auto bg-[#03060F]/70">
+      <div className="min-h-0 flex-1 overflow-auto bg-[#060403]/70">
         {url ? (
           <div className="mx-auto h-full p-3 sm:p-5" style={{ width: `${zoom}%`, minWidth: "100%" }}>
             <object data={`${url}#view=FitH`} type="application/pdf" aria-label="Peter Um's resume" className="h-full min-h-[600px] w-full rounded-md bg-white shadow-2xl">
@@ -70,7 +70,7 @@ export function Resume() {
           <div className="grid min-h-full place-items-center p-6">
             {/* Placeholder page: looks like a document, says plainly it's on the way. */}
             <div className="w-full max-w-[460px]">
-              <div aria-hidden="true" className="relative mx-auto aspect-[8.5/11] w-full max-w-[340px] overflow-hidden rounded-md bg-gradient-to-b from-[#121A35] to-[#0B1126] p-8 shadow-[0_30px_80px_-30px_rgba(0,0,0,.9)] ring-1 ring-white/10">
+              <div aria-hidden="true" className="relative mx-auto aspect-[8.5/11] w-full max-w-[340px] overflow-hidden rounded-md bg-gradient-to-b from-[#1D1610] to-[#130E0A] p-8 shadow-[0_30px_80px_-30px_rgba(0,0,0,.9)] ring-1 ring-white/10">
                 <div className="h-3.5 w-1/2 rounded bg-white/25" />
                 <div className="mt-2 h-2 w-1/3 rounded bg-[var(--cyan)]/40" />
                 {[0, 1, 2].map((b) => (
@@ -83,7 +83,7 @@ export function Resume() {
                     </div>
                   </div>
                 ))}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1126] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#130E0A] via-transparent to-transparent" />
               </div>
               <div className="mt-6 text-center">
                 <p className="font-display text-[17px] font-semibold text-white">Resume coming soon</p>

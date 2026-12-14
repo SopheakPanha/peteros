@@ -140,7 +140,7 @@ export function StartMenu() {
           transition={reduced ? { duration: 0.01 } : { type: "spring", stiffness: 520, damping: 40 }}
         >
           <div className="px-6 pt-6 pb-2 max-sm:px-4 max-sm:pt-4">
-            <label className="flex h-10 items-center gap-3 rounded-full border border-white/10 bg-[#050A1C]/70 px-4 focus-within:border-[var(--cyan)]/70 focus-within:shadow-[0_0_0_3px_rgba(62,230,255,.15)]">
+            <label className="flex h-10 items-center gap-3 rounded-full border border-white/10 bg-[#0B0806]/70 px-4 focus-within:border-[var(--cyan)]/70 focus-within:shadow-[0_0_0_3px_rgba(242, 188, 124,.15)]">
               <Search size={16} className="text-[var(--text-dim)]" aria-hidden="true" />
               <span className="sr-only">Search apps and projects</span>
               <input
@@ -241,7 +241,7 @@ export function StartMenu() {
             )}
           </div>
 
-          <footer className="flex items-center justify-between gap-3 border-t border-white/[.07] bg-[#040817]/50 px-6 py-3.5 max-sm:px-4">
+          <footer className="flex items-center justify-between gap-3 border-t border-white/[.07] bg-[#080504]/50 px-6 py-3.5 max-sm:px-4">
             <button
               type="button"
               data-start-item=""
@@ -250,7 +250,7 @@ export function StartMenu() {
             >
               <span
                 aria-hidden="true"
-                className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#5BEBFF] to-[#8B5CF6] text-[13px] font-semibold text-[#050816]"
+                className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#F6C78E] to-[#C9652E] text-[13px] font-semibold text-[#090605]"
               >
                 PU
               </span>
