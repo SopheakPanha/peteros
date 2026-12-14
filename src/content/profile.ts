@@ -22,7 +22,7 @@ export const profile = {
     "Sopheakpanha (Peter) Um — Computer Science student and aspiring software engineer. Explore projects like Fibi, Nova Capture and Chess Coach inside PeterOS, an interactive desktop portfolio.",
 
   /** Your deployed site URL, e.g. "https://peterum.dev". Used for sitemap & canonical links. */
-  siteUrl: null as string | null,
+  siteUrl: "https://peteros.vercel.app" as string | null,
 
   about: {
     paragraphs: [
