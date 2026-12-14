@@ -78,7 +78,7 @@ float fbm(vec3 p) {
 // Gas in polar coordinates. Inner gas orbits faster (Kepler), which winds the noise
 // into long streaks; two phases blended in turn keep the streaks from winding forever.
 float diskGas(float r, float ang, float t) {
-  float omega = 1.6 * pow(r, -1.5);
+  float omega = 4.6 * pow(r, -1.5);
   float period = uLoop;
   float ph1 = fract(t / period);
   float ph2 = fract(t / period + 0.5);
@@ -89,11 +89,17 @@ float diskGas(float r, float ang, float t) {
   // Anisotropic sampling: stretched along the orbit, tight across it.
   float a = fbm(q1 * vec3(2.2, 2.2, 1.0));
   float b = fbm(q2 * vec3(2.2, 2.2, 1.0));
-  return mix(a, b, w);
+  // Bright clumps riding the flow: round blobs, so their orbit is easy to see.
+  float a1 = ang + omega * ph1 * period;
+  float a2 = ang + omega * ph2 * period;
+  float c1 = vnoise(vec3(cos(a1) * r, sin(a1) * r, 0.0) * 0.9 + 3.0) * 0.6 + vnoise(vec3(cos(a1) * r, sin(a1) * r, 0.0) * 2.1 + 8.0) * 0.4;
+  float c2 = vnoise(vec3(cos(a2) * r, sin(a2) * r, 0.0) * 0.9 + 31.0) * 0.6 + vnoise(vec3(cos(a2) * r, sin(a2) * r, 0.0) * 2.1 + 44.0) * 0.4;
+  float clump = mix(c1, c2, w);
+  return mix(a, b, w) * (0.55 + 0.9 * smoothstep(0.35, 0.8, clump));
 }
 
 float diskDust(float r, float ang, float t) {
-  float omega = 0.8 * pow(r, -1.5);
+  float omega = 3.2 * pow(r, -1.5);
   float ph1 = fract(t / uLoop);
   float ph2 = fract(t / uLoop + 0.5);
   float w = abs(ph1 * 2.0 - 1.0);

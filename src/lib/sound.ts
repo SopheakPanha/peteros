@@ -4,7 +4,8 @@ import { useSettings } from "./settings";
 
 /**
  * Tiny synthesized UI sounds (no audio files to download).
- * Silent unless the visitor turns sound on in Settings.
+ * On by default; visitors can turn them off in Settings. Browsers only allow audio after
+ * the first click or key press, so the very first interaction may be silent.
  */
 let ctx: AudioContext | null = null;
 
@@ -21,6 +22,8 @@ export function play(cue: Cue) {
   if (typeof window === "undefined" || !useSettings.getState().sound) return;
   try {
     ctx ??= new AudioContext();
+    // A context made before the visitor's first click starts suspended; wake it on later clicks.
+    if (ctx.state === "suspended") void ctx.resume();
     const { f, d, type, g } = CUES[cue];
     const t = ctx.currentTime;
     const osc = ctx.createOscillator();

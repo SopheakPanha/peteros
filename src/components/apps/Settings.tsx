@@ -81,7 +81,7 @@ export function SettingsApp() {
         <Group icon={<Volume2 size={17} />} title="Sound">
           <Row
             title="Sound effects"
-            desc="Soft clicks when opening and closing apps. Off by default."
+            desc="Soft clicks when opening and closing apps."
             control={<Toggle label="Sound effects" checked={s.sound} onChange={(v) => s.set({ sound: v })} />}
           />
         </Group>

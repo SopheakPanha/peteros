@@ -26,7 +26,7 @@ export const DEFAULT_SETTINGS: Settings = {
   wallpaper3d: true,
   performance: false,
   theme: "blueshift",
-  sound: false, // sound effects are always opt-in
+  sound: true, // short UI sounds; visitors can turn them off in Settings
   welcomed: false,
 };
 
@@ -39,11 +39,12 @@ export const useSettings = create<SettingsState>()(
     }),
     {
       name: "peteros.settings",
-      version: 3,
-      // Older versions had other default themes; move everyone to the current default once.
+      version: 4,
+      // Move saved settings from older versions to the current defaults once.
       migrate: (persisted, version) => {
         const state = (persisted ?? {}) as Partial<Settings>;
         if (version < 3 || !state.theme || !(state.theme in THEMES)) state.theme = DEFAULT_SETTINGS.theme;
+        if (version < 4) state.sound = DEFAULT_SETTINGS.sound;
         return state as Settings & SettingsState;
       },
       storage: createJSONStorage(() => localStorage),
