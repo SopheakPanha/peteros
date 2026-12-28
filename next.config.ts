@@ -8,7 +8,12 @@ const isStatic = process.env.STATIC_EXPORT === "1";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  ...(isStatic ? { output: "export", images: { unoptimized: true } } : {}),
+  ...(isStatic
+    ? { output: "export", images: { unoptimized: true } }
+    : {
+        // Orbicap used to be called Nova Capture. Keep old shared links working.
+        redirects: async () => [{ source: "/projects/nova-capture", destination: "/projects/orbicap", permanent: true }],
+      }),
 };
 
 export default nextConfig;

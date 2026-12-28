@@ -9,7 +9,7 @@ import { useMotionLevel } from "@/lib/settings";
 import { LAUNCHABLES, LaunchIcon, useLaunch, type LaunchKey, type Launchable } from "./launchables";
 
 const PINNED: LaunchKey[] = ["about", "projects", "skills", "resume", "contact", "terminal", "github", "linkedin"];
-const RECOMMENDED: LaunchKey[] = ["project:fibi", "project:nova-capture", "project:chess-coach"];
+const RECOMMENDED: LaunchKey[] = ["project:fibi", "project:orbicap", "project:chess-coach"];
 const COLS = 4;
 
 function search(q: string): Launchable[] {

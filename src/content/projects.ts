@@ -30,7 +30,7 @@ export type Project = {
   demo: string | null;
   /** Featured projects get the larger tile in Explorer. */
   featured: boolean;
-  /** Short demo video, e.g. "/projects/nova-capture/demo.mp4". Shown at the top of the project. */
+  /** Short demo video, e.g. "/projects/orbicap/demo.mp4". Shown at the top of the project. */
   video?: string;
   /** Picture shown before the video plays. Without it, the first screenshot is used. */
   poster?: string;
@@ -125,16 +125,18 @@ const allProjects: Project[] = [
     ],
     repo: "https://github.com/SopheakPanha/Fibi",
     demo: null,
+    video: "/projects/fibi/demo.mp4",
+    poster: "/projects/fibi/demo-poster.webp",
     featured: true,
   },
   {
-    slug: "nova-capture",
-    name: "Nova Capture",
+    slug: "orbicap",
+    name: "Orbicap",
     tagline: "A Windows 11 screen recorder and video editor built with Electron, React and TypeScript.",
     kind: "Desktop app",
     accent: "cyan",
     summary:
-      "Nova Capture is a futuristic Windows 11 screen recorder. It records the full screen, a single window or a custom area, with microphone, system audio and a webcam overlay, then lets you trim, cut and export the result in a built-in editor.",
+      "Orbicap is a futuristic Windows 11 screen recorder. It records the full screen, a single window or a custom area, with microphone, system audio and a webcam overlay, then lets you trim, cut and export the result in a built-in editor. It's being prepared for release on the Microsoft Store.",
     tech: ["Electron", "React", "TypeScript", "ffmpeg", "Vite", "Vitest", "Playwright"],
     problem:
       "I wanted a screen recorder that looks good, stays out of the way while I'm gaming, and never loses a recording, with simple editing built in so I don't need a second app to trim a clip.",
@@ -162,11 +164,13 @@ const allProjects: Project[] = [
       "Tested at three levels: Vitest unit and integration tests (with real files and ffmpeg), Playwright end-to-end tests that drive the real app, and a script that measures CPU and memory while recording. A GitHub Actions workflow runs them in CI.",
     ],
     screenshots: [
-      { src: "/projects/nova-capture/home.webp", alt: "Home: pick what to capture and check your devices" },
-      { src: "/projects/nova-capture/record.webp", alt: "Studio: live preview with the webcam overlay and recording settings" },
-      { src: "/projects/nova-capture/editor.webp", alt: "Editor: trim and cut on the timeline, then export" },
-      { src: "/projects/nova-capture/library.webp", alt: "Library of recordings with filters and search" },
+      { src: "/projects/orbicap/home.webp", alt: "Home: pick what to capture and check your devices" },
+      { src: "/projects/orbicap/record.webp", alt: "Studio: live preview and recording settings" },
+      { src: "/projects/orbicap/editor.webp", alt: "Editor: trim and cut on the timeline, then export" },
+      { src: "/projects/orbicap/library.webp", alt: "Library of recordings with filters and search" },
     ],
+    video: "/projects/orbicap/demo.mp4",
+    poster: "/projects/orbicap/poster.webp",
     repo: "https://github.com/SopheakPanha/nova-capture",
     demo: null,
     featured: true,
