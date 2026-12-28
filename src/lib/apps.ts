@@ -55,7 +55,7 @@ export const APPS: Record<AppId, AppMeta> = {
   projects: {
     id: "projects",
     title: "Projects",
-    description: "Fibi, Nova Capture, Chess Coach and more",
+    description: "Fibi, Nova Capture, Sparmate and more",
     route: "/projects",
     size: { w: 1000, h: 660 },
     minSize: { w: 420, h: 360 },

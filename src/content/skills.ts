@@ -19,7 +19,7 @@ export const skillGroups: SkillGroup[] = [
     blurb: "Languages I've shipped projects in.",
     icon: "code",
     skills: [
-      { name: "TypeScript", note: "Fibi, Nova Capture, Chess Coach" },
+      { name: "TypeScript", note: "Fibi, Nova Capture, Sparmate" },
       { name: "JavaScript", note: "Cyberthreat Detector" },
       { name: "Python", note: "taught it as a coding tutor" },
       { name: "Lua", note: "KART ME!" },
@@ -32,7 +32,7 @@ export const skillGroups: SkillGroup[] = [
     blurb: "Building the parts people see and use.",
     icon: "layout",
     skills: [
-      { name: "React", note: "Nova Capture, Chess Coach, PeterOS" },
+      { name: "React", note: "Nova Capture, Sparmate, PeterOS" },
       { name: "React Native (Expo)", note: "Fibi" },
       { name: "Next.js", note: "PeterOS" },
       { name: "Tailwind CSS", note: "PeterOS" },
@@ -47,8 +47,8 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "Android (Expo)", note: "Fibi" },
       { name: "Electron", note: "Nova Capture" },
-      { name: "Chrome Extensions (Manifest V3)", note: "Chess Coach" },
-      { name: "WebAssembly", note: "Stockfish in Chess Coach" },
+      { name: "Chrome Extensions (Manifest V3)", note: "Sparmate" },
+      { name: "WebAssembly", note: "Stockfish in Sparmate" },
       { name: "Media capture & ffmpeg", note: "Nova Capture" },
     ],
   },
@@ -63,7 +63,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Edge Functions (Deno)", note: "Fibi AI pipeline" },
       { name: "AI model integration", note: "Fibi (Gemma, Qwen)" },
       { name: "Node.js", note: "Nova Capture" },
-      { name: "IndexedDB (Dexie)", note: "Chess Coach" },
+      { name: "IndexedDB (Dexie)", note: "Sparmate" },
     ],
   },
   {

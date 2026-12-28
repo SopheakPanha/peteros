@@ -30,8 +30,10 @@ export type Project = {
   demo: string | null;
   /** Featured projects get the larger tile in Explorer. */
   featured: boolean;
-  /** Short demo video, e.g. "/projects/nova-capture/demo.mp4". Shown above the screenshots. */
+  /** Short demo video, e.g. "/projects/nova-capture/demo.mp4". Shown at the top of the project. */
   video?: string;
+  /** Picture shown before the video plays. Without it, the first screenshot is used. */
+  poster?: string;
   /** Hidden projects stay in this file but are not shown anywhere on the site. */
   hidden?: boolean;
 };
@@ -124,12 +126,12 @@ const allProjects: Project[] = [
   },
   {
     slug: "chess-coach",
-    name: "Chess Coach",
+    name: "Sparmate",
     tagline: "A Chrome extension that coaches you while you play on Lichess and Chess.com.",
     kind: "Chrome extension",
     accent: "violet",
     summary:
-      "Chess Coach is a Chrome extension that helps you get better while you play. It grades your moves, explains your mistakes in plain English, gives hints at the level you choose, and turns your blunders into puzzles. The Stockfish engine runs locally in the browser, and the coach switches itself off during live games against people.",
+      "Sparmate (first called Chess Coach) is a Chrome extension that helps you get better while you play. It grades your moves, explains your mistakes in plain English, gives hints at the level you choose, and turns your blunders into puzzles. The Stockfish engine runs locally in the browser, and the coach switches itself off during live games against people.",
     tech: ["TypeScript", "React", "Chrome Extensions (Manifest V3)", "Stockfish (WebAssembly)", "chess.js", "IndexedDB (Dexie)", "Vite", "Vitest"],
     problem:
       "I wanted to learn chess while I play instead of only reviewing games afterwards, but without anything that could count as cheating against real opponents.",
@@ -160,6 +162,8 @@ const allProjects: Project[] = [
     ],
     repo: "https://github.com/SopheakPanha/Chess",
     demo: null,
+    video: "/projects/chess-coach/demo.mp4",
+    poster: "/projects/chess-coach/demo-poster.webp",
     featured: true,
   },
   {

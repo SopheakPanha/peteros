@@ -67,6 +67,21 @@ export function ProjectDetail({ project: p, onOpenProject }: { project: Project;
 
       <div className="grid gap-8 px-5 py-7 @2xl:px-8 @4xl:grid-cols-[minmax(0,1fr)_260px] @4xl:gap-10">
         <div className="flex min-w-0 flex-col gap-8">
+          {p.video && (
+            <Block title="Demo">
+              <video
+                src={p.video}
+                controls
+                playsInline
+                preload="metadata"
+                poster={p.poster ?? p.screenshots[0]?.src}
+                className="block aspect-video w-full rounded-xl border border-white/10 bg-black"
+              >
+                <a href={p.video}>Watch the {p.name} demo</a>
+              </video>
+            </Block>
+          )}
+
           <Block title="Overview">
             <p className="max-w-[68ch] text-[14px] leading-[1.7] text-[var(--text)]">{p.summary}</p>
           </Block>
@@ -121,21 +136,6 @@ export function ProjectDetail({ project: p, onOpenProject }: { project: Project;
               <DevHint>a hard problem you hit building {p.name} and how you solved it.</DevHint>
             )}
           </Block>
-
-          {p.video && (
-            <Block title="Demo">
-              <video
-                src={p.video}
-                controls
-                playsInline
-                preload="metadata"
-                poster={p.screenshots[0]?.src}
-                className="block w-full rounded-xl border border-white/10 bg-black"
-              >
-                <a href={p.video}>Watch the {p.name} demo</a>
-              </video>
-            </Block>
-          )}
 
           <Block title="Screenshots">
             {p.screenshots.length ? (
