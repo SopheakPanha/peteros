@@ -40,6 +40,53 @@ export type Project = {
 
 const allProjects: Project[] = [
   {
+    slug: "stackling",
+    name: "Stackling",
+    tagline: "A game-like web app for learning computer science, with real Python in the browser.",
+    kind: "Web app",
+    accent: "amber",
+    summary:
+      "Stackling teaches computer science in short lessons you play, like Duolingo. It has 9 subjects, 61 lessons and 31 coding problems, from data structures to system design. You write real Python, watch it run line by line, and build a small city as you finish topics. It's live, free, and needs no account.",
+    tech: ["Next.js", "React", "TypeScript", "Python in the browser (Pyodide, WebAssembly)", "SQL in the browser (sql.js)", "CodeMirror", "Vitest", "Vercel"],
+    problem:
+      "I wanted to get better at computer science and keep up with the field, in an app that's as fun to come back to as Duolingo but teaches real depth. Explanations matter most, so every coding problem ends with one that goes through the answer step by step.",
+    features: [
+      "9 subjects with 61 lessons: each one explains the idea first, then asks",
+      "31 coding problems that run and test your Python in the browser",
+      "Watch your own code run line by line, and see every value change",
+      "Hints that get bigger step by step, then a full explained answer if you give up",
+      "9 hands-on projects, like training a tiny model, writing SQL for a shop, or keeping servers up during a rush",
+      "Review that brings back the questions you got wrong",
+      "Daily quests, streaks, boss fights and a 3D city with a building for every topic",
+      "Works on phones, in light and dark mode, and with a keyboard",
+    ],
+    challenges: [
+      "Running people's code safely: Python runs in a Web Worker inside the visitor's own browser, never on the server. If the code loops forever, the page stops the worker.",
+      "Keeping AI in its place: the app decides what's right, never the AI. The optional tutor runs on a local Gemma model, and its replies are checked, so one that gives the answer away is swapped for a hand-written hint. The live site uses only the hand-written hints.",
+      "Drawing linked lists, trees and graphs while someone's code runs: each step is recorded with its values, so you can move forward and back through your own code.",
+      "Making sure the lessons are right: automated tests check the lesson content, run the answers, and cover scoring, streaks and review.",
+    ],
+    architecture: [
+      "Next.js (App Router) with React and TypeScript, deployed on Vercel.",
+      "Lessons, problems and projects are typed data files, separate from the screens that show them.",
+      "Progress is stored in the visitor's browser, so nobody has to sign up.",
+      "Pyodide runs Python and sql.js runs a real SQL database, both as WebAssembly in the browser.",
+      "The buildings are 3D models rendered in Blender with a Python script.",
+      "More than 800 automated tests with Vitest.",
+    ],
+    video: "/projects/stackling/demo.mp4",
+    poster: "/projects/stackling/poster.webp",
+    screenshots: [
+      { src: "/projects/stackling/map.webp", alt: "Map: the path through data structures, with today's quests" },
+      { src: "/projects/stackling/code.webp", alt: "Coding problem: real Python, checked by tests in the browser" },
+      { src: "/projects/stackling/rush.webp", alt: "System design project: buy servers and caches before the rush" },
+      { src: "/projects/stackling/city.webp", alt: "Stax's world: every finished topic adds a building" },
+    ],
+    repo: null,
+    demo: "https://stackling-delta.vercel.app",
+    featured: true,
+  },
+  {
     slug: "fibi",
     name: "Fibi",
     tagline: "An AI health and nutrition tracker for Android, coached by a sprout mascot.",

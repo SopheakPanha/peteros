@@ -45,7 +45,7 @@ Things worth filling in first:
 
 Each app and project is a real, pre-rendered page, so recruiters can link straight to it and search engines can read it:
 
-`/` · `/projects` · `/projects/learnloo` · `/projects/cyberthreat-detector` · `/projects/kart-me` · `/projects/quant-trader-autopilot` · `/about` · `/skills` · `/resume` · `/contact` · `/terminal` · `/settings`
+`/` · `/projects` · `/projects/stackling` · `/projects/learnloo` · `/projects/cyberthreat-detector` · `/projects/kart-me` · `/projects/quant-trader-autopilot` · `/about` · `/skills` · `/resume` · `/contact` · `/terminal` · `/settings`
 
 As visitors move between windows, the address bar follows the window in front.
 
