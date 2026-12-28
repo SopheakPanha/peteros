@@ -136,7 +136,7 @@ const allProjects: Project[] = [
     kind: "Desktop app",
     accent: "cyan",
     summary:
-      "Orbicap is a futuristic Windows 11 screen recorder. It records the full screen, a single window or a custom area, with microphone, system audio and a webcam overlay, then lets you trim, cut and export the result in a built-in editor. It's being prepared for release on the Microsoft Store.",
+      "Orbicap is a futuristic Windows 11 screen recorder. It records the full screen, a single window or a custom area, with microphone, system audio and a webcam overlay, then lets you trim, cut and export the result in a built-in editor. It has been submitted to the Microsoft Store.",
     tech: ["Electron", "React", "TypeScript", "ffmpeg", "Vite", "Vitest", "Playwright"],
     problem:
       "I wanted a screen recorder that looks good, stays out of the way while I'm gaming, and never loses a recording, with simple editing built in so I don't need a second app to trim a clip.",
@@ -220,11 +220,11 @@ const allProjects: Project[] = [
   {
     slug: "learnloo",
     name: "LearnLoo",
-    tagline: "A learning application built with TypeScript and Supabase.",
+    tagline: "A quiz app built with TypeScript and Supabase.",
     kind: "Web app",
     accent: "cyan",
     summary:
-      "LearnLoo is a learning application. It's written in TypeScript and uses Supabase for its backend.",
+      "LearnLoo is a quiz app for learning. It's written in TypeScript and uses Supabase for its backend.",
     tech: ["TypeScript", "Supabase"],
     problem: null,
     features: [],

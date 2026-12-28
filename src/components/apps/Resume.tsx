@@ -5,6 +5,7 @@ import { useState } from "react";
 import { profile } from "@/content/profile";
 import { Button, DevHint, isDev } from "@/components/ui/kit";
 import { useLaunch } from "@/components/os/launchables";
+import { ResumePdf } from "./ResumePdf";
 
 export function Resume() {
   const url = profile.links.resume;
@@ -53,18 +54,8 @@ export function Resume() {
 
       <div className="min-h-0 flex-1 overflow-auto bg-[#060403]/70">
         {url ? (
-          <div className="mx-auto h-full p-3 sm:p-5" style={{ width: `${zoom}%`, minWidth: "100%" }}>
-            <object data={`${url}#view=FitH`} type="application/pdf" aria-label="Peter Um's resume" className="h-full min-h-[600px] w-full rounded-md bg-white shadow-2xl">
-              <div className="grid h-full place-items-center p-8 text-center text-[14px] text-[var(--text)]">
-                <p>
-                  Your browser can&apos;t show PDFs inline.{" "}
-                  <a href={url} className="text-[var(--cyan)] underline" target="_blank" rel="noopener">
-                    Open the resume in a new tab
-                  </a>
-                  .
-                </p>
-              </div>
-            </object>
+          <div className="p-3 sm:p-5">
+            <ResumePdf url={url} zoom={zoom} />
           </div>
         ) : (
           <div className="grid min-h-full place-items-center p-6">

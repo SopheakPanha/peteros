@@ -30,7 +30,7 @@ export const profile = {
       "I'm most interested in the parts of software that have to hold up under real use: code that stays secure, systems that scale past the first hundred users, and backends that are pleasant to build on. I enjoy the problem-solving that comes with that work as much as the shipping.",
     ],
     education: {
-      degree: "Computer Science",
+      degree: "B.S. Computer Science",
       /** e.g. "University of Texas at Austin" */
       school: "Texas State University" as string | null,
       /** e.g. "Expected May 2028" */
