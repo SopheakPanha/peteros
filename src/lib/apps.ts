@@ -39,7 +39,7 @@ export const APPS: Record<AppId, AppMeta> = {
     title: "Welcome",
     description: "A quick introduction",
     route: null,
-    size: { w: 600, h: 470 },
+    size: { w: 640, h: 756 },
     minSize: { w: 360, h: 380 },
     keywords: ["hello", "intro", "start"],
   },
@@ -55,7 +55,7 @@ export const APPS: Record<AppId, AppMeta> = {
   projects: {
     id: "projects",
     title: "Projects",
-    description: "Fibi, Orbicap, Sparmate and more",
+    description: "Stackling, Fibi, Orbicap, Sparmate and more",
     route: "/projects",
     size: { w: 1000, h: 660 },
     minSize: { w: 420, h: 360 },

@@ -17,11 +17,11 @@ const mono = localFont({
 
 export const metadata: Metadata = {
   ...(profile.siteUrl ? { metadataBase: new URL(profile.siteUrl) } : {}),
-  title: `PeterOS — ${profile.name}, ${profile.aspiration}`,
+  title: `${profile.name} — ${profile.role} and ${profile.aspiration}`,
   description: profile.seoDescription,
   applicationName: "PeterOS",
   authors: [{ name: profile.name }],
-  keywords: [profile.name, "software engineer", "portfolio", "computer science", "TypeScript", "Supabase", "Roblox"],
+  keywords: [profile.name, "software engineer", "portfolio", "computer science", "TypeScript", "React", "Next.js", "internship"],
   openGraph: {
     type: "website",
     siteName: "PeterOS",

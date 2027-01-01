@@ -26,7 +26,7 @@ export function About() {
               {profile.name}
             </h2>
             <p className="mt-1 text-[15px] text-[var(--text)]">
-              {profile.role}. {profile.aspiration}.
+              {profile.role} and {profile.aspiration}
             </p>
           </div>
         </div>

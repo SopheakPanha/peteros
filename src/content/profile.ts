@@ -12,14 +12,15 @@ export const profile = {
   name: "Sopheakpanha (Peter) Um",
   firstName: "Peter",
   role: "Computer Science Student",
-  aspiration: "Aspiring Software Engineer",
-  headline: "Computer Science Student & Aspiring Software Engineer.",
-  intro:
-    "I enjoy building useful applications, exploring software architecture, and turning ideas into real software.",
+  aspiration: "Software Developer",
+  headline: "I build web, mobile and desktop apps.",
+  intro: "Computer Science junior at Texas State University, graduating in May 2028.",
+  /** The badge on the first screen. Set to null when you're not looking. */
+  lookingFor: "Looking for a Summer 2027 software engineering internship" as string | null,
 
   /** Used for <meta> tags and link previews. */
   seoDescription:
-    "Sopheakpanha (Peter) Um — Computer Science student and aspiring software engineer. Explore projects like Fibi, Orbicap and Sparmate inside PeterOS, an interactive desktop portfolio.",
+    "Sopheakpanha (Peter) Um — Computer Science junior at Texas State looking for a Summer 2027 software engineering internship. See Stackling, Fibi, Orbicap and Sparmate inside PeterOS, an interactive desktop portfolio.",
 
   /** Your deployed site URL, e.g. "https://peterum.dev". Used for sitemap & canonical links. */
   siteUrl: "https://peteros.vercel.app" as string | null,
@@ -45,14 +46,14 @@ export const profile = {
       { title: "Problem-solving", body: "Breaking fuzzy problems into pieces that can be reasoned about and built." },
     ],
     goals:
-      "I'm working toward a software engineering role where I can build reliable, secure products on a team that cares about engineering quality — and keep learning from experienced engineers.",
+      "I'm looking for a Summer 2027 software engineering internship where I can build reliable, secure products on a team that cares about engineering quality — and keep learning from experienced engineers.",
     currentlyStudying: ["Software architecture", "Backend and database design", "Application security"],
   },
 
   /** Shown at the top of the Contact app. */
   contact: {
     heading: "Let's talk.",
-    blurb: "I'm looking for a software engineering internship, and I'm open to interesting projects too. The best ways to reach me are below.",
+    blurb: "I'm looking for a Summer 2027 software engineering internship, and I'm open to interesting projects too. The best ways to reach me are below.",
   },
 
   links: {

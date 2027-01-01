@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { THEMES, useMotionLevel, useSettings } from "@/lib/settings";
-import { useOS } from "@/lib/store";
+import { MOBILE_QUERY, useOS } from "@/lib/store";
 
 /**
  * The desktop wallpaper: a black hole with a glowing, swirling accretion disk.
@@ -23,7 +23,15 @@ export function Wallpaper() {
   const theme = THEMES[themeKey];
   const animated = useSettings((s) => s.wallpaper3d);
   const motion = useMotionLevel();
-  const isMobile = useOS((s) => s.isMobile);
+  // null until the browser has measured the screen, so a phone never starts on the wide video.
+  const [isMobile, setIsMobile] = useState<boolean | null>(null);
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_QUERY);
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
   // Pause while a maximized window (or any app on a phone) covers the wallpaper.
   const covered = useOS((s) => s.wins.some((w) => !w.minimized && (w.maximized || s.isMobile) && w.id !== "welcome"));
 
@@ -40,23 +48,26 @@ export function Wallpaper() {
     const onVisibility = () => (document.hidden || covered ? v.pause() : v.play().catch(() => {}));
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, [covered, play, loop.video]);
+  }, [covered, play, loop.video, isMobile]);
 
   return (
     <div aria-hidden="true" className="wallpaper pointer-events-none fixed inset-0 -z-0 overflow-hidden select-none" style={{ background: theme.bg[1] }}>
       <div className="absolute inset-0">
         {/* Still frame: shown instantly, and on its own when animation is off. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={play ? loop.poster : `/wallpaper/${themeKey}.webp`}
-          alt=""
-          decoding="async"
-          fetchPriority="high"
-          draggable={false}
-          className={`absolute inset-0 size-full object-cover ${isMobile && play ? "object-center" : "object-[68%_50%]"}`}
-          style={{ filter: play ? theme.filter : "none" }}
-        />
-        {play && (
+        <picture>
+          {play && <source media={MOBILE_QUERY} srcSet={LOOP.tall.poster} />}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={play ? LOOP.wide.poster : `/wallpaper/${themeKey}.webp`}
+            alt=""
+            decoding="async"
+            fetchPriority="high"
+            draggable={false}
+            className={`absolute inset-0 size-full object-cover object-[68%_50%] ${play ? "max-md:object-center" : ""}`}
+            style={{ filter: play ? theme.filter : "none" }}
+          />
+        </picture>
+        {play && isMobile !== null && (
           <video
             key={loop.video}
             ref={video}

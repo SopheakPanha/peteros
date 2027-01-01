@@ -21,6 +21,7 @@ import { useOSStore } from "@/lib/store";
 import { play } from "@/lib/sound";
 import { AppTile, FolderIcon, glyphs } from "@/components/ui/icons";
 import { LaunchIcon, useLaunch, type LaunchKey } from "@/components/os/launchables";
+import { ProjectCards } from "./ProjectCards";
 import { ProjectDetail } from "./ProjectDetail";
 
 type Item = {
@@ -171,6 +172,10 @@ export function Explorer({ appId, location }: { appId: AppId; location: Location
     ? allItems.filter((i) => `${i.name} ${i.type} ${i.detail}`.toLowerCase().includes(q))
     : itemsFor(location);
 
+  // Featured projects show as picture cards; the rest stay folders below them.
+  const showCards = location.kind === "projects" && !q && view === "grid";
+  const tiles = showCards ? items.filter((i) => !projects.find((p) => p.slug === i.id)?.featured) : items;
+
   const sidebar: { loc: Location; icon: ReactNode }[] = [
     { loc: { kind: "home" }, icon: <Home size={16} /> },
     { loc: { kind: "thispc" }, icon: <Monitor size={16} /> },
@@ -317,10 +322,17 @@ export function Explorer({ appId, location }: { appId: AppId; location: Location
                 </div>
               </div>
 
-              {location.kind === "projects" && !q && view === "grid" && (
-                <p className="mb-4 max-w-[60ch] text-[13px] text-[var(--text-dim)]">
-                  Open a folder to read about the problem, how it's built and the decisions behind it.
-                </p>
+              {showCards && (
+                <>
+                  <p className="mb-4 max-w-[60ch] text-[13px] text-[var(--text-dim)]">
+                    Open one to watch a demo and read about the problem, how it&apos;s built and the decisions behind it.
+                  </p>
+                  <ProjectCards
+                    onOpen={(slug) => go({ kind: "project", slug })}
+                    className="mb-5 @md:grid-cols-2 @6xl:grid-cols-4"
+                  />
+                  {tiles.length > 0 && <h4 className="mb-2 text-[13px] font-medium text-[var(--text-dim)]">More</h4>}
+                </>
               )}
 
               {items.length === 0 ? (
@@ -329,7 +341,7 @@ export function Explorer({ appId, location }: { appId: AppId; location: Location
                 </p>
               ) : view === "grid" ? (
                 <ul className="grid grid-cols-[repeat(auto-fill,minmax(132px,1fr))] gap-2">
-                  {items.map((it) => (
+                  {tiles.map((it) => (
                     <li key={it.id}>
                       <button
                         type="button"

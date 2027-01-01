@@ -16,11 +16,11 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "languages",
     title: "Programming languages",
-    blurb: "Languages I've shipped projects in.",
+    blurb: "Languages I build with or have taught.",
     icon: "code",
     skills: [
       { name: "TypeScript", note: "Stackling, Fibi, Orbicap, Sparmate" },
-      { name: "JavaScript", note: "Cyberthreat Detector" },
+      { name: "JavaScript", note: "Sparmate's engine page" },
       { name: "Python", note: "taught it as a coding tutor" },
       { name: "Lua", note: "KART ME!" },
       { name: "HTML & CSS" },
@@ -58,7 +58,7 @@ export const skillGroups: SkillGroup[] = [
     blurb: "Data and services behind the interface.",
     icon: "database",
     skills: [
-      { name: "Supabase (Postgres)", note: "Fibi, LearnLoo" },
+      { name: "Supabase (Postgres)", note: "Fibi" },
       { name: "Row-level security", note: "Fibi" },
       { name: "Edge Functions (Deno)", note: "Fibi AI pipeline" },
       { name: "AI model integration", note: "Fibi (Gemma, Qwen)" },
@@ -80,7 +80,6 @@ export const skillGroups: SkillGroup[] = [
       { name: "Git" },
       { name: "Vite" },
       { name: "Cursor" },
-      { name: "Roblox Studio" },
     ],
   },
   {

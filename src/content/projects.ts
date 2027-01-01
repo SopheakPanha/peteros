@@ -15,6 +15,10 @@ export type Project = {
   name: string;
   /** One line shown on folder tiles and search results. */
   tagline: string;
+  /** A few words for the picture cards, e.g. "Screen recorder and editor". Featured projects only. */
+  short?: string;
+  /** Small picture for the cards, shown cropped to 2.3:1. Featured projects only. */
+  card?: string;
   /** Short category, e.g. "Web app" or "Roblox game". */
   kind: string;
   /** Accent used for the folder badge and project header. */
@@ -42,6 +46,8 @@ const allProjects: Project[] = [
   {
     slug: "stackling",
     name: "Stackling",
+    short: "Learn computer science by playing",
+    card: "/projects/stackling/card.webp",
     tagline: "A game-like web app for learning computer science, with real Python in the browser.",
     kind: "Web app",
     accent: "amber",
@@ -89,6 +95,8 @@ const allProjects: Project[] = [
   {
     slug: "fibi",
     name: "Fibi",
+    short: "AI food and health tracker",
+    card: "/projects/fibi/card.webp",
     tagline: "An AI health and nutrition tracker for Android, coached by a sprout mascot.",
     kind: "Android app",
     accent: "emerald",
@@ -132,6 +140,8 @@ const allProjects: Project[] = [
   {
     slug: "orbicap",
     name: "Orbicap",
+    short: "Screen recorder and editor",
+    card: "/projects/orbicap/card.webp",
     tagline: "A Windows 11 screen recorder and video editor built with Electron, React and TypeScript.",
     kind: "Desktop app",
     accent: "cyan",
@@ -178,6 +188,8 @@ const allProjects: Project[] = [
   {
     slug: "chess-coach",
     name: "Sparmate",
+    short: "Chess coach for bot games",
+    card: "/projects/chess-coach/card.webp",
     tagline: "A Chrome extension that coaches you while you play on Lichess and Chess.com.",
     kind: "Chrome extension",
     accent: "violet",
@@ -237,6 +249,8 @@ const allProjects: Project[] = [
     repo: null,
     demo: null,
     featured: false,
+    // Hidden until it has screenshots and a full write-up.
+    hidden: true,
   },
   {
     slug: "cyberthreat-detector",
@@ -255,6 +269,8 @@ const allProjects: Project[] = [
     repo: "https://github.com/SopheakPanha/cyberThreatDetector",
     demo: null,
     featured: false,
+    // Hidden until it has screenshots and a full write-up.
+    hidden: true,
   },
   {
     slug: "kart-me",
@@ -268,8 +284,8 @@ const allProjects: Project[] = [
     problem: null,
     features: [
       "Multiplayer races for up to eight players",
-      "Multiple maps to race on",
-      "Racing power-ups",
+      "Maps include Desert Valley, Green Valley and a snowy Christmas track",
+      "Power-ups such as boosts, lightning and missiles",
     ],
     challenges: [],
     architecture: [
